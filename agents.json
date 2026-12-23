@@ -1,0 +1,22 @@
+{
+  "agents": {
+    "claude": {
+      "command": ["claude", "-p", "{prompt}", "--permission-mode", "default"],
+      "channels": ["sheet", "github"]
+    },
+    "codex": {
+      "command": ["codex", "exec", "--skip-git-repo-check", "{prompt}"],
+      "worker_command_example": ["python", "<RELAY_DIR>/worker.py", "auto", "code", "{prompt}"],
+      "channels": ["sheet", "github"]
+    },
+    "antigravity": {
+      "command": [],
+      "worker_command_example": ["python", "<RELAY_DIR>/worker.py", "auto", "code", "{prompt}"],
+      "channels": ["sheet", "github"]
+    },
+    "orca": {
+      "command": ["orca", "orchestration", "send", "--terminal", "T170", "{prompt}"],
+      "channels": ["sheet", "github"]
+    }
+  }
+}
