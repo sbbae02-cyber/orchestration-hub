@@ -408,7 +408,8 @@ def main(argv: list[str] | None = None) -> int:
         if args.setup_labels:
             GitHubChannel(args.github_repo).setup_labels(apply=args.apply)
             return 0
-        git_pull_ff_only(REPO_DIR)
+        if args.backend != "fake" and not args.dry_run:
+            git_pull_ff_only(REPO_DIR)
         agents = load_agents(args.config)
         if args.backend == "fake":
             channel = FakeChannel(fake_tasks())

@@ -412,6 +412,21 @@ class RunningStateTests(Base):
         self.assertIn("body.action === 'stale'", code)
         self.assertIn("body.running", code)
 
+    def test_git_pull_only_on_real_runs(self):
+        cases = [
+            (["--backend", "fake", "--dry-run"], 0),
+            (["--backend", "github", "--github-repo", "owner/repo", "--dry-run"], 0),
+            (["--backend", "github", "--github-repo", "owner/repo"], 1),
+        ]
+        summary = {"read": 1, "errors": 0}
+        for argv, expected in cases:
+            with self.subTest(argv=argv), \
+                    mock.patch.object(hub, "git_pull_ff_only") as pull, \
+                    mock.patch.object(hub.Dispatcher, "run_once", return_value=summary), \
+                    contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(hub.main(argv), 0)
+                self.assertEqual(pull.call_count, expected)
+
 
 if __name__ == "__main__":
     unittest.main()

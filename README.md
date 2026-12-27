@@ -70,6 +70,6 @@ python -X utf8 dispatcher.py --backend auto --dry-run
 
 - 외부 발송, 결제, 삭제, 권한 변경처럼 되돌리기 어려운 표현이 Task·본문·Result에 있으면 실행하지 않고 `need_user`와 확인 질문을 남긴다. 낱말 검사이므로 모두 잡지는 못한다.
 - 비밀값, 지구 실값, 내부자료 본문을 시트·Issue·로그·저장소에 넣지 않는다.
-- `git pull --ff-only`는 시작할 때 실행하며 실패하면 경고만 남기고 계속한다.
+- `git pull --ff-only`는 시작할 때 실행하며(`--backend fake`와 `--dry-run`은 제외) 실패하면 경고만 남기고 계속한다.
 - PR merge, push, 공개 게시를 자동화하지 않는다.
 - 테스트는 `FakeChannel`과 가짜 `gh` 실행기를 사용하므로 실제 시트와 GitHub를 호출하지 않는다.
